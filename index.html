@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14222e">
+  <title>Моя библиотека</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;padding:32px 18px;background:radial-gradient(ellipse at 50% 20%,#2c4a5e,#14222e 75%);color:#f3e2b4;font-family:Georgia,serif;display:grid;place-items:center}
+    main{width:min(720px,100%);text-align:center}
+    h1{font-weight:normal;letter-spacing:.04em;margin:0 0 12px}
+    p{color:#d7c9a7;line-height:1.6}
+    .books{display:grid;gap:16px;margin-top:28px}
+    a{display:block;padding:22px 18px;border:1px solid #b8863a;border-radius:12px;color:#f3e2b4;text-decoration:none;background:#ffffff0b;transition:background .2s}
+    a:hover{background:#ffffff20}
+    strong{display:block;font-size:1.25rem;font-weight:normal;margin-bottom:8px}
+    small{color:#d7c9a7}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Моя библиотека</h1>
+    <p>Выберите книгу, чтобы открыть её в браузере.</p>
+    <section class="books">
+      <a href="poka-gorit-svet.html">
+        <strong>Пока горит свет</strong>
+        <small>История о потере, поиске себя и настоящем смысле жизни</small>
+      </a>
+      <a href="tainy-geometrii.html">
+        <strong>Тайны страны Геометрии</strong>
+        <small>Приключение Максима в волшебной стране геометрических фигур</small>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

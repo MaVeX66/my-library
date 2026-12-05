@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тайны страны Геометрии</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 30%,#2c4a5e 0,#14222e 75%);font-family:Georgia,"Palatino Linotype",Palatino,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#stage{position:relative;width:var(--w,400px);height:var(--h,600px);perspective:2000px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+.page{position:absolute;inset:0;border-radius:4px 12px 12px 4px;overflow:hidden;background:linear-gradient(100deg,#e9dcbd 0,#fbf5e6 6%,#fdf8ec 50%,#f8f0dc 100%);color:#3b2f22;font-size:var(--fs,17px);line-height:1.52;backface-visibility:hidden;transform-origin:left center;border-right:3px solid #e4d6b4}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:0;width:7%;background:linear-gradient(90deg,rgba(90,60,20,.22),transparent);pointer-events:none}
+.page::after{content:"";position:absolute;inset:2.2% 2.6% 2.2% 5%;border:1px solid rgba(160,120,50,.25);border-radius:3px;pointer-events:none}
+.c{position:absolute;top:7%;left:10%;right:8%;bottom:9%;overflow:hidden;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.c p{margin:0 0 .55em;text-indent:1.4em}
+.c p.d{text-indent:0;padding-left:1.1em;text-indent:-1.1em;padding-left:1.1em}
+.c p.cont{text-indent:0}
+.c p.d.cont{padding-left:0;text-indent:0}
+.c p.li{text-indent:0;padding-left:1.5em;position:relative;margin-bottom:.35em}
+.c p.li:not(.cont)::before{content:"◆";position:absolute;left:.3em;top:.08em;color:#b8863a;font-size:.7em;line-height:2}
+f{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-style:normal;white-space:nowrap;background:rgba(200,150,60,.16);border-radius:4px;padding:0 .28em;color:#5a3a12;letter-spacing:.02em}
+f i{font-style:italic}
+f sup{font-size:.7em;line-height:0}
+.ch{text-align:center;margin:.4em 0 1.2em}
+.chn{font-size:.8em;letter-spacing:.3em;text-transform:uppercase;color:#a87a30}
+.ch h2{font-size:1.55em;line-height:1.2;margin:.25em 0 .3em;color:#2d4a63;font-weight:normal;font-variant:small-caps}
+.orn{color:#b8863a;letter-spacing:.5em;font-size:.9em}
+.pn{position:absolute;bottom:3.6%;left:0;right:0;text-align:center;font-size:.72em;color:#9a8460;z-index:2}
+.cover{background:linear-gradient(135deg,#1d4259,#12283a 60%,#1d3a52);border-right-color:#0c1c29;color:#f0d28a}
+.cover::after{inset:3.5%;border:2px solid #d9b25c;border-radius:6px}
+.cover::before{display:none}
+.cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%;gap:.6em}
+.cv svg{width:78%;height:auto;margin-bottom:.3em}
+.cvt{font-size:2.1em;line-height:1.15;font-variant:small-caps;letter-spacing:.04em;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.cvo{letter-spacing:.6em;color:#d9b25c}
+.cv button{margin-top:.8em;font:inherit;font-size:.85em;color:#12283a;background:linear-gradient(#f3d98f,#d2a846);border:0;border-radius:999px;padding:.55em 1.6em;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.toc .c{overflow:auto}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{display:flex;align-items:baseline;gap:.4em;padding:.5em .3em;border-bottom:1px dotted #c9b78d;cursor:pointer;text-align:left;transition:background .2s,color .2s}
+.toc li:hover,.toc li:focus{background:rgba(200,150,60,.18);color:#2d4a63;outline:0}
+.toc li span:first-child{flex:1}
+.toc li b{font-weight:normal;color:#a87a30;font-size:.85em}
+#flip{z-index:3;box-shadow:-6px 0 18px rgba(0,0,0,.25)}
+#base{z-index:1}
+#bar{display:flex;align-items:center;justify-content:center;gap:6px;width:var(--w,400px);max-width:100vw;padding:0 4px}
+#bar button{font:inherit;font-size:14px;color:#f3e2b4;background:rgba(255,255,255,.09);border:1px solid rgba(243,226,180,.35);border-radius:10px;padding:9px 11px;min-height:40px;cursor:pointer;transition:background .2s,transform .1s}
+#bar button:hover:not(:disabled){background:rgba(255,255,255,.2)}
+#bar button:active:not(:disabled){transform:scale(.95)}
+#bar button:disabled{opacity:.35;cursor:default}
+#bar #pg{flex:1;text-align:center;color:#f3e2b4;font-size:14px;white-space:nowrap}
+#bar .t{display:none}
+@media(min-width:520px){#bar .t{display:inline}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage"><div class="page" id="base"></div><div class="page" id="flip" style="display:none"></div></div>
+<div id="bar">
+<button id="bFirst" title="В начало" aria-label="В начало">⏮</button>
+<button id="bPrev" aria-label="Назад">◀<span class="t"> Назад</span></button>
+<button id="bToc" title="Оглавление" aria-label="Оглавление">☰</button>
+<div id="pg"></div>
+<button id="bNext" aria-label="Вперёд"><span class="t">Вперёд </span>▶</button>
+<button id="bLast" title="В конец" aria-label="В конец">⏭</button>
+</div>
+<script>
+(function(){
+var T=[
+{n:'Глава 1',t:'Карта и первый шаг',b:[
+'Максим сидел на пыльном чердаке старого дома бабушки. Он перебирал коробки с вещами, когда наткнулся на потрёпанную книгу с выцветшей надписью «Основы геометрии». Внутри лежал свиток — карта с причудливыми линиями, точками и загадочными символами. В центре красовалась надпись: «Кристалл Пропорций хранит гармонию Страны Геометрии. Берегись Хаоса — он стирает формы!»',
+'Максим провёл пальцем по одной из линий — и вдруг почувствовал, как его подхватывает вихрь. Перед глазами замелькали разноцветные фигуры, а затем он оказался на зелёной лужайке, окружённой деревьями с кронами в форме идеальных кругов.',
+'Перед ним появилась крошечная светящаяся Точка.',
+'— Ты тот, кого мы ждали! — пропищала она. — Хаос угрожает нашей стране. Только человек с чистым сердцем и пытливым умом может найти Кристалл Пропорций и восстановить порядок. Я буду твоим проводником.']},
+{n:'Глава 2',t:'Город Точек и Отрезков',b:[
+'Точка привела Максима к городу, где дома были построены из точек и отрезков. Улицы представляли собой прямые линии, а фонари — лучи, светящиеся в одном направлении.',
+'Но город был в запустении: некоторые отрезки искривились, точки потеряли свои координаты, а на площади валялись сломанные линейки.',
+'— Хаос добрался и сюда, — вздохнула Точка. — Он нарушил основные законы геометрии.',
+'Максим встретил Линейку — высокую фигуру с делениями по всему телу. Она объяснила:',
+'— Чтобы восстановить город, нужно измерить все отрезки и выровнять линии. Но мои помощники-циркули пропали!',
+'Максим вспомнил уроки математики. Он нашёл сломанный циркуль, починил его и вместе с Точкой начал восстанавливать порядок:',
+'* Измерял длины отрезков.','* Проверял, являются ли линии прямыми.','* Помогал точкам найти свои координаты на сетке города.',
+'Когда последний отрезок выпрямился, над городом вспыхнула радуга в форме идеальной дуги.']},
+{n:'Глава 3',t:'Долина Углов',b:[
+'Дорога привела их в Долину Углов. Здесь жили разные углы: острые, как иголки, прямые, как стены домов, и тупые, похожие на раскрытые веера.',
+'У входа их встретил Треугольник Остроугольный — стройный, с тремя острыми углами.',
+'— Добро пожаловать! — воскликнул он. — Но у нас беда: Хаос наслал туман, который скрывает градусы на всех транспортирах. Мы не можем измерить углы и поддерживать порядок в долине.',
+'Максим предложил решение:',
+'— Если два угла смежные, их сумма равна <f>180°</f>. Давайте использовать это свойство!',
+'Вместе они:',
+'* Находили пары смежных углов.','* Измеряли один угол подручными средствами.','* Вычисляли второй угол по формуле.','* Восстанавливали градусные меры на транспортирах.',
+'Туман рассеялся, и долина засияла всеми оттенками радуги. Треугольник присоединился к команде.']},
+{n:'Глава 4',t:'Королевство Треугольников',b:[
+'Замок Треугольников возвышался на холме, три башни которого символизировали три угла. Но одна башня была разрушена — Хаос вырвал из неё камни, и замок начал крениться.',
+'Королева Равносторонняя объяснила:',
+'— Башни должны быть пропорциональны. Чтобы восстановить третью башню, нужно точно рассчитать длины сторон.',
+'Максим вспомнил теорему Пифагора: <f><i>a</i><sup>2</sup>+<i>b</i><sup>2</sup>=<i>c</i><sup>2</sup></f>. Он:',
+'* Измерил высоту уцелевших башен.','* Рассчитал необходимую длину сторон для третьей башни.','* Проверил пропорции с помощью подобия треугольников.',
+'Когда башня была восстановлена, замок засиял, а королева подарила Максиму магический треугольник, который указывал кратчайший путь.']},
+{n:'Глава 5',t:'Равнина Четырёхугольников',b:[
+'На равнине жили квадраты, прямоугольники, ромбы и трапеции. Хаос запутывает их, заставляя менять формы: квадраты становились ромбами, прямоугольники теряли прямые углы.',
+'Квадрат — мэр города — встретил их с печалью:',
+'— Мы забыли свои свойства! Помогите нам вспомнить, кто мы есть.',
+'Максим начал с основ:',
+'* Квадратам напомнил, что у них все стороны равны и все углы прямые: <f><i>a</i>=<i>b</i>=<i>c</i>=<i>d</i>,</f> <f>∠<i>A</i>=∠<i>B</i>=∠<i>C</i>=∠<i>D</i>=90°</f>.',
+'* Прямоугольникам объяснил про равенство противоположных сторон.','* Ромбам напомнил про равные стороны и перпендикулярные диагонали.','* Трапециям помог найти среднюю линию.',
+'По мере того как фигуры вспоминали свои свойства, они принимали правильные формы. Квадрат подарил Максиму угольник, который светился рядом с истиной.']},
+{n:'Глава 6',t:'Озеро Кругов',b:[
+'Озеро было идеально круглым, с водой, отражающей небо. На берегу сидел Круг — философ и поэт.',
+'— Хаос заморозил озеро, превратив круги в овалы, — печально сказал он. — Чтобы растопить лёд, нужно вспомнить тайну числа π.',
+'Максим знал формулу длины окружности: <f><i>C</i>=2π<i>r</i></f>. Он:',
+'* Измерил радиус замёрзшего озера.','* Рассчитал идеальную длину окружности.','* Начертил на льду правильный круг.','* Произнёс формулу вслух.',
+'Лёд начал таять, вода заструилась, принимая идеальную форму. Круг присоединился к команде, обещая помочь в финальной битве.']},
+{n:'Глава 7',t:'Лес Параллельных Прямых',b:[
+'На пути к Сердцу страны герои попали в Лес Параллельных Прямых. Деревья росли строго параллельно друг другу, но Хаос искривил некоторые стволы.',
+'Здесь они встретили Параллелепипеда, который объяснил:',
+'— Чтобы пройти лес, нужно восстановить параллельность. Помните: параллельные прямые никогда не пересекаются, а соответственные углы равны.',
+'Максим:',
+'* Использовал угольник для проверки параллельности.','* Восстанавливал углы с помощью свойств параллельных прямых.','* Создал систему ориентиров, чтобы лес снова стал прямым.',
+'Лес ожил, и деревья зашелестели в благодарность. Параллелепипед дал им компас, указывающий на Кристалл.']},
+{n:'Глава 8',t:'Сердце страны и Кристалл Пропорций',b:[
+'В центре страны возвышалась гора с пещерой, внутри которой сиял Кристалл Пропорций. Но Хаос окружил его барьером из искажённых фигур.',
+'Хаос предстал перед ними — тёмная бесформенная масса с щупальцами, стирающими углы.',
+'— Зачем вам порядок? — шипел он. — Бесформенность — это свобода!',
+'Максим понял: чтобы победить, нужно создать идеальный узор, объединяющий все фигуры. Он:',
+'* Построил правильный шестиугольник вокруг кристалла (символ гармонии).','* Вписал в него треугольники (символ стабильности).','* Добавил круги (символ бесконечности).','* Соединил всё параллельными линиями (символ порядка).',
+'Кристалл вспыхнул ослепительным светом, изгоняя Хаос. Страна Геометрия вернулась к жизни:',
+'* Точки заняли свои координаты.','* Линии стали прямыми.','* Углы обрели точные градусы.','* Фигуры приняли правильные формы.']},
+{n:'Глава 9',t:'Возвращение домой',b:[
+'Точка подошла к Максиму:',
+'— Ты спас нашу страну и стал её почётным гражданином. Теперь пора возвращаться домой.',
+'Карта появилась снова. Перед тем как уйти, Максим спросил:',
+'— А могу ли я вернуться?',
+'— Конечно, — улыбнулась Точка. — Геометрия всегда рядом. Просто посмотри вокруг.',
+'Вихрь подхватил Максима, и он оказался на чердаке, всё ещё держа карту в руках. Книга «Основы геометрии» лежала рядом, но теперь он видел в ней не скучные правила, а волшебные истории.']},
+{n:'',t:'Эпилог',b:[
+'Прошли недели. Максим стал замечать геометрию повсюду:',
+'* Симметрию листьев на деревьях.','* Пропорции зданий в городе.','* Круги солнечных бликов на асфальте.','* Треугольники парусов на реке.',
+'Однажды он показал карту младшей сестре, и та улыбнулась:',
+'— Я вижу, как она светится!',
+'Максим улыбнулся в ответ. Теперь он знал: страна Геометрии живёт не только на карте, но и в сердцах тех, кто умеет видеть красоту форм и пропорций.']}
+];
+
+var stage=document.getElementById('stage'),base=document.getElementById('base'),flip=document.getElementById('flip'),
+pg=document.getElementById('pg'),pages=[],chap=[],cur=0,busy=false;
+
+var COVER='<div class="cv"><svg viewBox="0 0 200 120" fill="none" stroke="#d9b25c" stroke-width="1.6" stroke-linejoin="round"><polygon points="140,60 120,94.6 80,94.6 60,60 80,25.4 120,25.4"/><polygon points="100,30 131,85 69,85" stroke-width="1.2"/><circle cx="100" cy="66" r="19" stroke-width="1.2"/><circle cx="100" cy="60" r="2.5" fill="#d9b25c"/><path d="M10 60H55M145 60H190M20 52l10 8-10 8M180 52l-10 8 10 8" stroke-width="1"/></svg><div class="cvt">Тайны страны Геометрии</div><div class="cvo">◇ △ ◯ ◇</div><button id="open">Открыть книгу</button></div>';
+
+function build(){
+  var m=document.createElement('div');m.className='page';m.style.visibility='hidden';m.style.zIndex='-1';m.innerHTML='<div class="c"></div>';
+  stage.appendChild(m);var c=m.firstChild;
+  var fits=function(){return c.scrollHeight<=c.clientHeight+1};
+  pages=[{cls:'cover',html:COVER,first:-2,cover:1},{cls:'toc',html:'',first:-1}];chap=[];var id=0;
+  function flush(first){pages.push({html:c.innerHTML,first:first});c.innerHTML='';}
+  T.forEach(function(ch){
+    c.innerHTML='';chap.push(pages.length);
+    c.insertAdjacentHTML('beforeend','<div class="ch">'+(ch.n?'<div class="chn">'+ch.n+'</div>':'')+'<h2>'+ch.t+'</h2><div class="orn">◇ △ ◇</div></div>');
+    var first=id;
+    ch.b.forEach(function(raw){
+      var cls='',html=raw;
+      if(raw.indexOf('* ')===0){cls='li';html=raw.slice(2)}else if(raw.indexOf('— ')===0){cls='d'}
+      for(var guard=0;guard<400;guard++){
+        var el=document.createElement('p');el.className=cls;el.innerHTML=html;c.appendChild(el);
+        if(fits())break;
+        var w=html.split(' '),lo=0,hi=w.length-1;
+        while(lo<hi){var mid=(lo+hi+1)>>1;el.innerHTML=w.slice(0,mid).join(' ');if(fits())lo=mid;else hi=mid-1}
+        var onlyEl=c.children.length===1;
+        if(lo<2&&!onlyEl){c.removeChild(el);flush(first);first=id;continue}
+        if(lo<1)lo=1;
+        el.innerHTML=w.slice(0,lo).join(' ');flush(first);first=id;
+        html=w.slice(lo).join(' ');if(cls.indexOf('cont')<0)cls+=' cont';
+        if(!html)break;
+      }
+      id++;
+    });
+    flush(first);
+  });
+  stage.removeChild(m);
+  var li='';T.forEach(function(ch,i){li+='<li tabindex="0" data-p="'+chap[i]+'"><span>'+(ch.n?ch.n+'. ':'')+ch.t+'</span><b>'+(chap[i]+1)+'</b></li>'});
+  pages[1].html='<div class="ch"><h2>Оглавление</h2><div class="orn">◇ △ ◇</div></div><ul>'+li+'</ul>';
+}
+
+function setPage(el,n){
+  var p=pages[n];el.className='page '+(p.cls||'');
+  el.innerHTML='<div class="c">'+p.html+'</div>'+(p.cover?'':'<div class="pn">'+(n+1)+'</div>');
+}
+function ui(){
+  pg.textContent=(cur+1)+' / '+pages.length;
+  bFirst.disabled=bPrev.disabled=cur===0;bNext.disabled=bLast.disabled=cur===pages.length-1;
+}
+function go(n){
+  if(busy||n<0||n>=pages.length||n===cur)return;
+  var fwd=n>cur,dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:720;
+  if(!dur){cur=n;setPage(base,n);ui();return}
+  busy=true;
+  flip.style.transition='none';flip.style.display='block';
+  if(fwd){setPage(base,n);setPage(flip,cur);flip.style.transform='rotateY(0)';flip.style.opacity='1'}
+  else{setPage(base,cur);setPage(flip,n);flip.style.transform='rotateY(-110deg)';flip.style.opacity='0'}
+  void flip.offsetWidth;
+  flip.style.transition='transform '+dur+'ms cubic-bezier(.55,.05,.25,1),opacity '+dur+'ms ease-in';
+  flip.style.transform=fwd?'rotateY(-110deg)':'rotateY(0)';flip.style.opacity=fwd?'0':'1';
+  cur=n;ui();
+  setTimeout(function(){setPage(base,n);flip.style.display='none';flip.style.transition='none';busy=false},dur+30);
+}
+function size(){
+  var vw=innerWidth,vh=innerHeight,H0=vh-76;
+  var W=Math.max(240,Math.min(vw-14,560,H0/1.25)),H=Math.min(H0,W*1.6);
+  var r=document.documentElement.style;
+  r.setProperty('--w',W+'px');r.setProperty('--h',H+'px');r.setProperty('--fs',Math.max(12,Math.min(19,W/27))+'px');
+}
+function init(){
+  var keep=pages.length?pages[cur].first:-2;
+  size();build();
+  var n=0;for(var i=0;i<pages.length;i++){if(pages[i].first<=keep)n=i}
+  cur=n;busy=false;flip.style.display='none';setPage(base,cur);ui();
+}
+var bFirst=document.getElementById('bFirst'),bPrev=document.getElementById('bPrev'),bNext=document.getElementById('bNext'),bLast=document.getElementById('bLast');
+bFirst.onclick=function(){go(0)};bLast.onclick=function(){go(pages.length-1)};
+bPrev.onclick=function(){go(cur-1)};bNext.onclick=function(){go(cur+1)};
+document.getElementById('bToc').onclick=function(){go(1)};
+stage.addEventListener('click',function(e){
+  if(e.target.id==='open'){go(1);return}
+  var li=e.target.closest&&e.target.closest('li[data-p]');if(li)go(+li.dataset.p);
+});
+stage.addEventListener('keydown',function(e){if(e.key==='Enter'){var li=e.target.closest('li[data-p]');if(li)go(+li.dataset.p)}});
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home'){go(0)}else if(k==='End'){go(pages.length-1)}
+  else if(k==='Escape'){go(1)}
+});
+var sx=0,sy=0;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){
+  var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){go(dx<0?cur+1:cur-1)}
+},{passive:true});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(init,200)});
+init();
+})();
+</script>
+</body>
+</html>

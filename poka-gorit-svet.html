@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пока горит свет</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 30%,#2c4a5e 0,#14222e 75%);font-family:Georgia,"Palatino Linotype",Palatino,"Times New Roman",serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+#stage{position:relative;width:var(--w,400px);height:var(--h,600px);perspective:2000px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.5))}
+.page{position:absolute;inset:0;border-radius:4px 12px 12px 4px;overflow:hidden;background:linear-gradient(100deg,#e9dcbd 0,#fbf5e6 6%,#fdf8ec 50%,#f8f0dc 100%);color:#3b2f22;font-size:var(--fs,17px);line-height:1.52;backface-visibility:hidden;transform-origin:left center;border-right:3px solid #e4d6b4}
+.page::before{content:"";position:absolute;top:0;bottom:0;left:0;width:7%;background:linear-gradient(90deg,rgba(90,60,20,.22),transparent);pointer-events:none}
+.page::after{content:"";position:absolute;inset:2.2% 2.6% 2.2% 5%;border:1px solid rgba(160,120,50,.25);border-radius:3px;pointer-events:none}
+.c{position:absolute;top:7%;left:10%;right:8%;bottom:9%;overflow:hidden;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.c p{margin:0 0 .55em;text-indent:1.4em}
+.c p.d{text-indent:0;padding-left:1.1em;text-indent:-1.1em;padding-left:1.1em}
+.c p.cont{text-indent:0}
+.c p.d.cont{padding-left:0;text-indent:0}
+.c p.li{text-indent:0;padding-left:1.5em;position:relative;margin-bottom:.35em}
+.c p.li:not(.cont)::before{content:"◆";position:absolute;left:.3em;top:.08em;color:#b8863a;font-size:.7em;line-height:2}
+f{font-family:"Cambria Math",Cambria,"Times New Roman",serif;font-style:normal;white-space:nowrap;background:rgba(200,150,60,.16);border-radius:4px;padding:0 .28em;color:#5a3a12;letter-spacing:.02em}
+f i{font-style:italic}
+f sup{font-size:.7em;line-height:0}
+.ch{text-align:center;margin:.4em 0 1.2em}
+.chn{font-size:.8em;letter-spacing:.3em;text-transform:uppercase;color:#a87a30}
+.ch h2{font-size:1.55em;line-height:1.2;margin:.25em 0 .3em;color:#2d4a63;font-weight:normal;font-variant:small-caps}
+.orn{color:#b8863a;letter-spacing:.5em;font-size:.9em}
+.pn{position:absolute;bottom:3.6%;left:0;right:0;text-align:center;font-size:.72em;color:#9a8460;z-index:2}
+.cover{background:linear-gradient(135deg,#1d4259,#12283a 60%,#1d3a52);border-right-color:#0c1c29;color:#f0d28a}
+.cover::after{inset:3.5%;border:2px solid #d9b25c;border-radius:6px}
+.cover::before{display:none}
+.cv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12%;gap:.6em}
+.cv svg{width:78%;height:auto;margin-bottom:.3em}
+.cvt{font-size:2.1em;line-height:1.15;font-variant:small-caps;letter-spacing:.04em;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.cvo{letter-spacing:.6em;color:#d9b25c}
+.cv button{margin-top:.8em;font:inherit;font-size:.85em;color:#12283a;background:linear-gradient(#f3d98f,#d2a846);border:0;border-radius:999px;padding:.55em 1.6em;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.toc .c{overflow:auto}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc li{display:flex;align-items:baseline;gap:.4em;padding:.5em .3em;border-bottom:1px dotted #c9b78d;cursor:pointer;text-align:left;transition:background .2s,color .2s}
+.toc li:hover,.toc li:focus{background:rgba(200,150,60,.18);color:#2d4a63;outline:0}
+.toc li span:first-child{flex:1}
+.toc li b{font-weight:normal;color:#a87a30;font-size:.85em}
+#flip{z-index:3;box-shadow:-6px 0 18px rgba(0,0,0,.25)}
+#base{z-index:1}
+#bar{display:flex;align-items:center;justify-content:center;gap:6px;width:var(--w,400px);max-width:100vw;padding:0 4px}
+#bar button{font:inherit;font-size:14px;color:#f3e2b4;background:rgba(255,255,255,.09);border:1px solid rgba(243,226,180,.35);border-radius:10px;padding:9px 11px;min-height:40px;cursor:pointer;transition:background .2s,transform .1s}
+#bar button:hover:not(:disabled){background:rgba(255,255,255,.2)}
+#bar button:active:not(:disabled){transform:scale(.95)}
+#bar button:disabled{opacity:.35;cursor:default}
+#bar #pg{flex:1;text-align:center;color:#f3e2b4;font-size:14px;white-space:nowrap}
+#bar .t{display:none}
+@media(min-width:520px){#bar .t{display:inline}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.c p.q{text-indent:0;margin:.7em .2em .9em;padding:.45em .8em;border-left:3px solid #b8863a;font-style:italic;color:#5a3a12;background:rgba(200,150,60,.1);border-radius:0 6px 6px 0;text-align:left}
+.il{display:block;width:100%;height:auto;margin:0 auto .9em;border-radius:6px}
+.fc .cv{padding:11% 8% 10%;justify-content:space-between}
+.fc .cv svg{position:absolute;inset:0;width:100%;height:100%;margin:0}
+.fc .cv>*:not(svg){position:relative;z-index:2}
+.fc .cvt{font-size:2.2em;color:#fff2cf;letter-spacing:.06em;font-variant:normal}
+.fc .sub{font-size:.8em;font-style:italic;color:#ffe3a8}
+.ttl .cv{gap:1.4em}
+.bkc p{margin:.3em 0;font-size:.82em;line-height:1.45}
+.bkc .cvt{margin-top:.6em}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="A" viewBox="0 0 40 60"><path d="M12 18q8-14 17 0v14q-9 4-17 0z" fill="#5a3320"/><path d="M10 60L12 31q8-3 17 0l2 29z" fill="#2f5d62"/><circle cx="20.5" cy="19" r="7" fill="#f1cfb0"/><path d="M13 18q7-12 15 0q-8-3-15 0z" fill="#5a3320"/><rect x="14" y="26" width="13" height="4" rx="2" fill="#c8453a"/></symbol></svg><div id="stage"><div class="page" id="base"></div><div class="page" id="flip" style="display:none"></div></div>
+<div id="bar">
+<button id="bFirst" title="В начало" aria-label="В начало">⏮</button>
+<button id="bPrev" aria-label="Назад">◀<span class="t"> Назад</span></button>
+<button id="bToc" title="Оглавление" aria-label="Оглавление">☰</button>
+<div id="pg"></div>
+<button id="bNext" aria-label="Вперёд"><span class="t">Вперёд </span>▶</button>
+<button id="bLast" title="В конец" aria-label="В конец">⏭</button>
+</div>
+<script>
+(function(){
+var T=[
+{n:'',t:'Посвящение',b:['> Тем, кто идёт сквозь долгую ночь. И тем, кто тихо держит для них свет.']},
+{n:'',t:'Предисловие',b:['Эта книга о том, как однажды заканчивается привычный мир и как продолжается жизнь после этого. Её героиня вымышленная, но чувства, о которых здесь написано, знакомы многим.','Читайте не спеша, как письмо, которое пришло именно тогда, когда было нужно.']},
+{n:'Глава 1',t:'Когда мир остановился',k:0,b:[
+'Утро у Алисы и Миши начиналось с запаха гренок и спора, чья очередь мыть сковородку. Они были женаты два года и всё ещё удивлялись, что в одной квартире могут жить двое таких разных людей: она, вечно с книгой, и он, вечно с отвёрткой.',
+'По вечерам они рисовали на салфетках будущий дом: веранда, яблоня, кресло у окна.',
+'— Только чтобы печка была настоящая, — говорила Алиса.',
+'— И чтобы скрипела половица, — отвечал Миша. — Для уюта.',
+'В октябре зазвонил телефон. Голос в трубке был чужим и очень ровным. Алиса запомнила только, что гренки на сковородке сгорели, а она так и не сняла их с огня.',
+'С тех пор мир стал плоским, как выцветшая фотография. Цвета остались, но перестали что-то значить.']},
+{n:'Глава 2',t:'Дом, в котором живёт тишина',k:1,b:[
+'Бабушкин дом встретил Алису запахом сухих трав и пыли. Часы в коридоре стояли на половине четвёртого, и она не стала их заводить: ей нравилось, что хоть что-то остановилось вместе с ней.',
+'Сад зарос, яблони тянули ветви к самому крыльцу. Вечерами Алиса сидела на кухне, не включая свет, и слушала, как дом потрескивает, словно разговаривает сам с собой.',
+'Подруга звонила каждое воскресенье. Алиса смотрела на экран, пока звонок не обрывался.',
+'«Завтра отвечу», — думала она. Но завтра было таким же серым, как сегодня.']},
+{n:'Глава 3',t:'Книга на чердаке',k:2,b:[
+'На чердак Алиса поднялась в дождливый день, искать лампу. Под рваным пледом, в сундуке, лежала книга в тёмно-зелёной обложке. Ни названия, ни имени автора.',
+'Страницы были исписаны мелким наклонным почерком. Первая строка заставила её сесть прямо на пыльный пол:',
+'> «Если ты читаешь это, значит, тебе сейчас тяжело. Не торопись. Эта книга никуда не убежит».',
+'Алиса хотела закрыть её, но не смогла. Впервые за много недель кто-то говорил с ней без жалости и без советов. Она унесла книгу вниз и положила на кухонный стол.']},
+{n:'Глава 4',t:'Первый закон жизни: время',k:3,b:[
+'Утром она открыла главу, которую накануне пометила закладкой из спички.',
+'> «Время нельзя остановить. Его нельзя сберечь, как деньги. Можно лишь решить, на что оно уйдёт».',
+'Алиса вспомнила часы в коридоре, подошла и завела их. Маятник качнулся, и тиканье наполнило дом, неожиданно живое.',
+'В тот день она впервые заметила, как проходит время: тень от яблони переползла через двор, соседская кошка прошла по забору. Сколько таких часов она пропустила, глядя в стену? Мысль была горькой, но не злой. Скорее лёгким толчком: жизнь идёт и идёт сквозь Алису, хочет она того или нет.']},
+{n:'Глава 5',t:'Второй закон жизни: боль',k:4,b:[
+'> «Боль не слабость и не изъян характера. Это цена, которую мы платим за то, что умели любить. У неё нет срока годности».',
+'Алиса перечитала дважды. Все вокруг осторожно намекали, что пора «отпустить». Книга не требовала отпускать. Она позволяла болеть.',
+'В тот вечер Алиса впервые за полгода заплакала в голос, сидя на ступеньках крыльца. Плакала долго. Когда слёзы кончились, легче не стало, но стало чуть просторнее, как в комнате, где открыли окно.',
+'Она поняла, что горевать — это тоже работа. Тяжёлая, и делать её можно медленно.']},
+{n:'Глава 6',t:'Третий закон жизни: любовь',k:5,b:[
+'> «Любовь не уходит вместе с тем, кого мы любили. Она меняет адрес: переселяется в память, в привычки, в то, как мы смотрим на мир».',
+'Алиса открыла шкатулку с письмами Миши, к которой до сих пор не решалась прикасаться. Одна записка выпала на колени: «Купил тебе яблок. Не те сорта, но ты ешь, ладно?»',
+'Она рассмеялась и сама испугалась этого смеха. А потом поняла, что вспоминать можно и так, с улыбкой. Это не предательство.',
+'Вечером она испекла шарлотку по рецепту Миши, кривую и слишком сладкую, и ела её, пока она была ещё тёплой.']},
+{n:'Глава 7',t:'Четвёртый закон жизни: маленькое счастье',k:6,b:[
+'> «Счастье редко приходит громко. Чаще оно стоит у двери с чашкой чая и ждёт, когда ты заметишь».',
+'Алиса стала выходить в сад. Сначала на пять минут, потом на час. Она заметила, что утренний свет ложится на кухонный стол золотым квадратом, что дождь пахнет мокрой землёй и яблоками, что в деревенской пекарне хлеб достают в семь утра.',
+'Пекарша, тётя Нина, кивнула ей как знакомой: «Тебе как обычно?» Алиса вдруг поняла, что у неё уже есть «как обычно».',
+'К вечеру она поймала себя на том, что десять минут не думала о боли. Это не испугало. Это было похоже на передышку.']},
+{n:'Глава 8',t:'Пятый закон жизни: человек и его путь',k:7,b:[
+'> «Не существует одного правильного пути. Есть дорога, которую ты прокладываешь шагами, и никто не пройдёт её за тебя».',
+'Алиса долго думала над этими словами. Раньше ей казалось, что смысл жизни — большая задача, как у героев в книгах. Теперь она спрашивала иначе: что мне важно сейчас?',
+'Она вспомнила, как любила рисовать, и достала старые краски. Соседский мальчик Тимур, увидев её на крыльце с мольбертом, спросил: «А мне можно тоже?» Так у неё появился первый ученик.',
+'Смысл не свалился с неба. Он собрался из малого, как мозаика.']},
+{n:'Глава 9',t:'Последняя страница',k:8,b:[
+'Алиса дочитала книгу в начале ноября, поздним вечером. Последние листы были чистыми. Лишь на самой последней странице стояла короткая строка, написанная тем же почерком, но дрожащей рукой:',
+'> «Теперь пиши ты. Твоя жизнь — следующая глава».',
+'Она провела пальцем по пустому листу и поняла: книга писалась не затем, чтобы дать ответы. Она учила задавать вопросы и слышать себя.',
+'Алиса взяла карандаш и после долгой паузы вывела первую строчку. Рука дрожала, как у автора, но строчка встала на место.']},
+{n:'Глава 10',t:'Пока горит свет',k:9,b:[
+'Зима принесла в дом снег и новые дела. Алиса расчистила дорожку, починила скрипящую калитку, начала по вечерам заниматься рисованием с Тимуром и ещё тремя детьми. Подруга приехала в гости, и они просидели до утра, смеясь и плача вперемешку.',
+'Раз в неделю Алиса ездила в город к психологу. Поначалу ей казалось, что это признание поражения. Оказалось, что это ещё одна опора, и не самая маленькая.',
+'Иногда накрывало по-прежнему, внезапно, посреди обычного дня. Тогда она звонила подруге или шла к тёте Нине пить чай, и этого хватало, чтобы переждать волну.',
+'Она больше не боялась, что живёт, пока его нет. Продолжать жить не значит предавать. Можно любить и идти дальше.',
+'Вечером она зажгла лампу на веранде. «Пока горит свет», — подумала Алиса, и слова вдруг обрели смысл.']},
+{n:'',t:'Эпилог',b:[
+'Вечер был тихим и прозрачным. Алиса сидела у окна бабушкиного дома, на столе лежала старая зелёная книга. Над садом одна за другой загорались звёзды.',
+'Она вспоминала Мишу: его смех, неуклюжие шутки, руки в машинном масле. Раньше от этих воспоминаний перехватывало дыхание. Теперь к боли добавилась благодарность за каждый день, который у них был.',
+'Алиса открыла окно. Потянуло прохладой, яблоками и дымом далёкой печи. Она улыбнулась.',
+'> «Смысл жизни не всегда нужно искать где-то далеко. Иногда он уже находится рядом с нами. В людях, которых мы любим, в мгновениях, которые проживаем, и в каждом новом утре, которое нам подарено».']},
+{n:'',t:'Послесловие',b:[
+'Дорогой читатель. Возможно, тебе тоже знакомо чувство, будто мир остановился. Я не знаю твоей боли и не хочу сравнивать её с чужой: у каждого она своя, и каждая настоящая.',
+'Мне важно сказать: депрессия не просто грусть, которую можно прогнать одной красивой мыслью. Алисе помогла книга, но рядом были время, люди и, как видно в десятой главе, помощь специалиста.',
+'Если тебе тяжело долго, не оставайся с этим один на один. Расскажи близкому человеку, обратись к психологу или врачу. Просить о помощи не слабость, а забота о себе.',
+'Даже после самой тяжёлой потери у тебя есть право на новое счастье. Оно не отменяет любви к тем, кого нет рядом.']}
+];
+
+var stage=document.getElementById('stage'),base=document.getElementById('base'),flip=document.getElementById('flip'),
+pg=document.getElementById('pg'),pages=[],chap=[],cur=0,busy=false,tocIdx=2;
+
+var COVER='<div class="cv"><svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a8"/><stop offset="1" stop-color="#f0a860"/></linearGradient><clipPath id="wc"><rect x="45" y="95" width="110" height="160" rx="55"/></clipPath></defs><rect width="200" height="300" fill="#3d2428"/><rect x="45" y="95" width="110" height="160" rx="55" fill="url(#sk)"/><g clip-path="url(#wc)"><circle cx="70" cy="190" r="28" fill="#c8553d"/><circle cx="128" cy="180" r="32" fill="#e8963a"/><circle cx="100" cy="222" r="30" fill="#f2c66b"/><circle cx="118" cy="125" r="10" fill="#fff2cf" opacity=".8"/></g><rect x="45" y="95" width="110" height="160" rx="55" fill="none" stroke="#1f1214" stroke-width="5"/><path d="M100 95v160M45 175h110" stroke="#1f1214" stroke-width="3"/><polygon points="45,255 155,255 195,300 5,300" fill="#ffd98a" opacity=".22"/><use href="#A" x="76" y="172" width="48" height="72"/></svg><div class="cvt">ПОКА ГОРИТ СВЕТ</div><div class="sub">История о потере, поиске себя и настоящем смысле жизни</div><button id="open">Открыть книгу</button></div>';
+var TITLE='<div class="cv" style="color:#3b2f22"><div class="cvo">◇ △ ◯ ◇</div><div class="cvt" style="color:#2d4a63;font-variant:normal">ПОКА ГОРИТ СВЕТ</div><div style="font-style:italic;font-size:.9em;color:#6b5a3a">История о потере, поиске себя и настоящем смысле жизни</div><div class="cvo">◇</div></div>';
+var BACK='<div class="cv bkc"><div class="cvo">◇ △ ◯ ◇</div><p><i>Иногда, чтобы снова увидеть свет, человеку приходится пройти через самую долгую ночь.</i></p><p>Это история Алисы, которая потеряла самое дорогое, но однажды нашла старую книгу, изменившую её взгляд на мир.</p><p>История о памяти, любви, боли, надежде и о том, что жизнь продолжается даже тогда, когда кажется, будто всё закончилось.</p><p><i>Возможно, смысл жизни не нужно искать. Возможно, его нужно научиться замечать.</i></p><div class="cvt" style="font-size:1.2em">ПОКА ГОРИТ СВЕТ</div></div>';
+var SC=[
+['#f6e3c3','<rect x="125" y="10" width="50" height="46" fill="#ffd98a" stroke="#8a5a2b" stroke-width="2"/><path d="M150 10v46M125 33h50" stroke="#8a5a2b"/>',40],
+['#b9c6cf','<path d="M110 74V40l25-18 25 18v34z" fill="#5d6b78"/><rect x="130" y="50" width="10" height="24" fill="#2e3944"/>',50],
+['#3b3040','<rect x="110" y="48" width="50" height="26" fill="#6b4a32"/><rect x="120" y="40" width="30" height="8" fill="#2f6b4f"/><circle cx="135" cy="26" r="14" fill="#ffd27a" opacity=".5"/>',50],
+['#e8d9bd','<circle cx="140" cy="38" r="26" fill="#fff6e0" stroke="#8a5a2b" stroke-width="3"/><path d="M140 38V20M140 38l12 6" stroke="#5a3a1a" stroke-width="3"/>',40],
+['#8fa3b3','<path d="M100 5l-6 14M120 0l-6 14M140 8l-6 14M160 0l-6 14M180 10l-6 14M110 30l-6 14M150 32l-6 14M170 40l-6 14" stroke="#e8f0f5" stroke-width="1.5"/>',50],
+['#f2c9b5','<path d="M140 52c-14-10-14-24-2-24 4 0 2 4 2 4s-2-4 2-4c12 0 12 14-2 24z" fill="#c8453a"/><circle cx="170" cy="20" r="10" fill="#ffe2a0"/>',40],
+['#f8e2a8','<circle cx="160" cy="22" r="12" fill="#ffd05a"/><rect x="118" y="56" width="22" height="16" rx="3" fill="#fff" stroke="#8a5a2b"/><path d="M124 52q3-6 0-10M132 52q3-6 0-10" stroke="#aaa" fill="none"/>',50],
+['#cfe0d4','<path d="M200 74H120l30-34 20-20M170 74V50" stroke="#8a6a3a" stroke-width="4" fill="none"/><path d="M150 40l-20-14M150 40l22-4" stroke="#8a6a3a" stroke-width="3"/>',40],
+['#2f3050','<path d="M115 56l20-8 20 8v6l-20-6-20 6z" fill="#fff6e0"/><path d="M135 48v-20M120 52l-8-18M150 52l8-18" stroke="#ffd27a" stroke-width="2" opacity=".8"/>',50],
+['#26304a','<rect x="130" y="20" width="36" height="46" fill="#ffd27a" stroke="#5a3a1a" stroke-width="2"/><path d="M148 20v46" stroke="#5a3a1a"/><circle cx="20" cy="14" r="1.5" fill="#fff"/><circle cx="60" cy="8" r="1.5" fill="#fff"/><circle cx="90" cy="18" r="1.5" fill="#fff"/>',50]];
+function ill(i){var s=SC[i];return '<svg class="il" viewBox="0 0 200 80"><rect width="200" height="80" rx="6" fill="'+s[0]+'"/><rect y="72" width="200" height="8" fill="rgba(60,40,20,.25)"/>'+s[1]+'<use href="#A" x="'+s[2]+'" y="40" width="22" height="33"/></svg>'}
+
+function build(){
+  var m=document.createElement('div');m.className='page';m.style.visibility='hidden';m.style.zIndex='-1';m.innerHTML='<div class="c"></div>';
+  stage.appendChild(m);var c=m.firstChild;
+  var fits=function(){return c.scrollHeight<=c.clientHeight+1};
+  pages=[{cls:'cover fc',html:COVER,first:-3,cover:1},{cls:'ttl',html:TITLE,first:-2,cover:1}];chap=[];var id=0;
+  function flush(first){pages.push({html:c.innerHTML,first:first});c.innerHTML='';}
+  T.forEach(function(ch,ci){
+    if(ci===2){tocIdx=pages.length;pages.push({cls:'toc',html:'',first:-1})}
+    c.innerHTML='';chap.push(pages.length);
+    c.insertAdjacentHTML('beforeend','<div class="ch">'+(ch.n?'<div class="chn">'+ch.n+'</div>':'')+'<h2>'+ch.t+'</h2><div class="orn">◇ △ ◇</div></div>'+(ch.k>=0?ill(ch.k):''));
+    var first=id;
+    ch.b.forEach(function(raw){
+      var cls='',html=raw;
+      if(raw.indexOf('* ')===0){cls='li';html=raw.slice(2)}else if(raw.indexOf('— ')===0){cls='d'}else if(raw.indexOf('> ')===0){cls='q';html=raw.slice(2)}
+      for(var guard=0;guard<400;guard++){
+        var el=document.createElement('p');el.className=cls;el.innerHTML=html;c.appendChild(el);
+        if(fits())break;
+        var w=html.split(' '),lo=0,hi=w.length-1;
+        while(lo<hi){var mid=(lo+hi+1)>>1;el.innerHTML=w.slice(0,mid).join(' ');if(fits())lo=mid;else hi=mid-1}
+        var onlyEl=c.children.length===1;
+        if(lo<2&&!onlyEl){c.removeChild(el);flush(first);first=id;continue}
+        if(lo<1)lo=1;
+        el.innerHTML=w.slice(0,lo).join(' ');flush(first);first=id;
+        html=w.slice(lo).join(' ');if(cls.indexOf('cont')<0)cls+=' cont';
+        if(!html)break;
+      }
+      id++;
+    });
+    flush(first);
+  });
+  pages.push({cls:'cover bk',html:BACK,first:1e9,cover:1});stage.removeChild(m);
+  var li='';T.forEach(function(ch,i){li+='<li tabindex="0" data-p="'+chap[i]+'"><span>'+(ch.n?ch.n+'. ':'')+ch.t+'</span><b>'+(chap[i]+1)+'</b></li>'});
+  pages[tocIdx].html='<div class="ch"><h2>Оглавление</h2><div class="orn">◇ △ ◇</div></div><ul>'+li+'</ul>';
+}
+
+function setPage(el,n){
+  var p=pages[n];el.className='page '+(p.cls||'');
+  el.innerHTML='<div class="c">'+p.html+'</div>'+(p.cover?'':'<div class="pn">'+(n+1)+'</div>');
+}
+function ui(){
+  pg.textContent=(cur+1)+' / '+pages.length;
+  bFirst.disabled=bPrev.disabled=cur===0;bNext.disabled=bLast.disabled=cur===pages.length-1;
+}
+function go(n){
+  if(busy||n<0||n>=pages.length||n===cur)return;
+  var fwd=n>cur,dur=matchMedia('(prefers-reduced-motion:reduce)').matches?0:720;
+  if(!dur){cur=n;setPage(base,n);ui();return}
+  busy=true;
+  flip.style.transition='none';flip.style.display='block';
+  if(fwd){setPage(base,n);setPage(flip,cur);flip.style.transform='rotateY(0)';flip.style.opacity='1'}
+  else{setPage(base,cur);setPage(flip,n);flip.style.transform='rotateY(-110deg)';flip.style.opacity='0'}
+  void flip.offsetWidth;
+  flip.style.transition='transform '+dur+'ms cubic-bezier(.55,.05,.25,1),opacity '+dur+'ms ease-in';
+  flip.style.transform=fwd?'rotateY(-110deg)':'rotateY(0)';flip.style.opacity=fwd?'0':'1';
+  cur=n;ui();
+  setTimeout(function(){setPage(base,n);flip.style.display='none';flip.style.transition='none';busy=false},dur+30);
+}
+function size(){
+  var vw=innerWidth,vh=innerHeight,H0=vh-76;
+  var W=Math.max(240,Math.min(vw-14,560,H0/1.25)),H=Math.min(H0,W*1.6);
+  var r=document.documentElement.style;
+  r.setProperty('--w',W+'px');r.setProperty('--h',H+'px');r.setProperty('--fs',Math.max(12,Math.min(19,W/27))+'px');
+}
+function init(){
+  var keep=pages.length?pages[cur].first:-2;
+  size();build();
+  var n=0;for(var i=0;i<pages.length;i++){if(pages[i].first<=keep)n=i}
+  cur=n;busy=false;flip.style.display='none';setPage(base,cur);ui();
+}
+var bFirst=document.getElementById('bFirst'),bPrev=document.getElementById('bPrev'),bNext=document.getElementById('bNext'),bLast=document.getElementById('bLast');
+bFirst.onclick=function(){go(0)};bLast.onclick=function(){go(pages.length-1)};
+bPrev.onclick=function(){go(cur-1)};bNext.onclick=function(){go(cur+1)};
+document.getElementById('bToc').onclick=function(){go(tocIdx)};
+stage.addEventListener('click',function(e){
+  if(e.target.id==='open'){go(1);return}
+  var li=e.target.closest&&e.target.closest('li[data-p]');if(li)go(+li.dataset.p);
+});
+stage.addEventListener('keydown',function(e){if(e.key==='Enter'){var li=e.target.closest('li[data-p]');if(li)go(+li.dataset.p)}});
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1)}
+  else if(k==='Home'){go(0)}else if(k==='End'){go(pages.length-1)}
+  else if(k==='Escape'){go(tocIdx)}
+});
+var sx=0,sy=0;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){
+  var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;
+  if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){go(dx<0?cur+1:cur-1)}
+},{passive:true});
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(init,200)});
+init();
+})();
+</script>
+</body>
+</html>
